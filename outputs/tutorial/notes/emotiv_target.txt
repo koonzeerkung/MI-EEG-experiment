@@ -1,0 +1,38 @@
+DESIGN NOTE - DEPLOYMENT HEADSET: EMOTIV EPOC X
+==========================================================================
+
+The trained model will finally receive data from an Emotiv EPOC X, so the
+training data from PhysioNet must be made to look like Emotiv data.
+
+Headset spec                     What we do with PhysioNet
+-------------------------------  ------------------------------------------
+14 channels: AF3 F7 F3 FC5 T7    Keep only these 14 channels, in this order.
+P7 O1 O2 P8 T8 FC6 F4 F8 AF4
+128 or 256 Hz                    Resample 160 -> 128 Hz. Record Emotiv at
+                                 128 Hz too (or resample it to 128).
+Bandwidth 0.16-43 Hz,            Band-pass 1-40 Hz; notch 60 Hz on
+built-in 50/60 Hz notch          PhysioNet (Emotiv does this in hardware).
+Reference CMS/DRL at P3/P4       Re-reference both datasets to the average
+                                 of the same 14 channels. Each channel is
+                                 (signal - reference), so subtracting the
+                                 14-channel mean removes any common
+                                 reference. Both datasets end up identical
+                                 in reference.
+Saline felt pads, AC coupled     Expect more noise, other amplitudes and a
+                                 DC offset. High-pass removes the offset;
+                                 normalise per trial; never reuse fixed uV
+                                 thresholds from PhysioNet.
+
+Limits to accept
+  - No C3/Cz/C4: motor imagery is strongest there. Nearest Emotiv sites are
+    FC5/FC6. Expect lower accuracy than published C3/C4 results.
+  - No midline channel: feet imagery (vertex, near Cz) is the hardest class.
+  - 6 of 14 channels are frontal: eye and face muscle activity leaks in.
+
+Plan
+  1. Pretrain on the PhysioNet 14-channel subset (105 subjects).
+  2. Record a short calibration session with the end user on the Emotiv,
+     same protocol (rest / 4 s cue), cue shown at screen centre to avoid
+     eye movements toward the target.
+  3. Fine-tune or align the model to that user, then run live.
+  4. Use one shared preprocessing function for training and live use.

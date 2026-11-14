@@ -1,0 +1,75 @@
+STEP 4 - TRAINING EXPERIMENT              (script: tutorial/step4_experiment.py)
+==========================================================================
+
+Goal
+  Train classifiers on the 14 Emotiv channels of PhysioNet and measure how
+  well they work on NEW people (subjects never seen in training).
+
+Run
+  conda run -n eeg python tutorial/step4_experiment.py              (all, ~1 h)
+  conda run -n eeg python tutorial/step4_experiment.py --models csp ts --tasks lr
+  Results: outputs/step4_results.csv (every fold), outputs/step4_summary.txt
+
+Design
+  Tasks     lr    left fist vs right fist                (chance 50 %)
+            lrf   left fist / right fist / both feet     (chance 33 %)
+            lrfr  left / right / feet / rest             (chance 25 %)
+  Versions  all14      14 channels, 0.5-4.0 s after the cue
+            nofrontal  without AF3 AF4 F7 F8              (less eye signal)
+            late       14 channels, 1.5-4.0 s             (after eye movements)
+  Models    csp        CSP + LDA on 8-30 Hz
+            ts         Riemannian tangent space + logistic regression, 8-30 Hz
+            eegnet     EEGNet-8,2 CNN on 1-40 Hz (GPU, early stopping on 10 %
+                       of the training subjects)
+            eegnet_noea  EEGNet without alignment (lr / all14 only)
+  Data      trials kept by data/keep.npy (Step 3); rest subsampled per subject
+            to the size of the other classes.
+  Alignment Euclidean alignment (EA): each subject's trials are whitened by
+            that subject's mean covariance. Needs no labels -> on the Emotiv a
+            short unlabeled recording of the new user is enough.
+  Test      5-fold cross-validation grouped by subject (about 21 test
+            subjects per fold). Score = balanced accuracy, mean +- std over
+            the 5 folds.
+
+Results  (filled in below after the run)
+
+Balanced accuracy (%), mean +- std over 5 folds (outputs/step4_summary.txt)
+
+  task  version     csp         ts          eegnet      eegnet830   eegnet_noea
+  lr    all14       60.5+-2.4   61.0+-2.0   79.1+-1.0   60.8+-1.2   77.4+-1.4
+        nofrontal   59.7+-1.0   60.0+-2.6   76.2+-1.4   58.7+-1.6
+        late        57.9+-1.9   58.5+-1.9   62.7+-2.4   55.3+-1.4
+        frontal     54.7+-1.1   54.3+-1.3   77.1+-1.1                (eye check)
+  lrf   all14       40.4+-2.8   43.4+-2.1   62.5+-2.2
+        nofrontal   40.4+-1.4   42.7+-3.0   58.7+-2.2   42.7+-1.8
+        late        40.1+-1.2   41.2+-1.6   42.5+-1.0
+  lrfr  all14       34.9+-1.6   36.8+-0.6   55.7+-2.2
+        nofrontal   34.9+-0.9   36.1+-1.3   52.7+-2.0   37.1+-1.0
+        late        33.4+-0.9   34.5+-1.1   38.1+-1.7
+  chance: lr 50, lrf 33.3, lrfr 25
+
+How to read it
+  - CSP and tangent space (8-30 Hz) barely change without frontal channels
+    and score only ~54 % with the frontal channels alone: they use the
+    motor rhythm, not the eyes.
+  - EEGNet (1-40 Hz) scores much higher, but:
+      * with ONLY AF3 AF4 F7 F8 it still gets 77 % (left/right)
+      * starting the window at 1.5 s drops it to 63 / 43 / 38 %
+      * on 8-30 Hz input it drops to the tangent-space level (61 / 43 / 37 %)
+    -> its extra accuracy comes from slow (< 8 Hz) activity in the first
+    1.5 s: eye movements toward the target and the visual response to the
+    target position on screen. Neither exists with a central cue on the
+    Emotiv. Do NOT report 79 % as motor-imagery accuracy.
+  - Bug found and fixed during the run: dropping channels after the
+    14-channel average reference still leaks frontal (eye) signal into the
+    other channels. The no-frontal version now re-references to the kept
+    channels.
+  - EA (alignment) helps EEGNet a little (79.1 vs 77.4 %).
+  - Feet is near chance in the multi-class confusion; rest is the easiest
+    class (partly blinks after the cue ends, see Step 3).
+
+Honest numbers for the 14 Emotiv channels (motor rhythm only)
+  left vs right               about 60 %   (chance 50)
+  left / right / feet         about 43 %   (chance 33)
+  left / right / feet / rest  about 36 %   (chance 25)
+  New user with calibration: see notes/step4b_calibration.txt (57-59 % lr).

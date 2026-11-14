@@ -1,0 +1,42 @@
+STEP 4b - CALIBRATION EXPERIMENT          (script: tutorial/step4b_calibration.py)
+==========================================================================
+
+Goal
+  Estimate what a NEW user on the Emotiv can expect after a short labelled
+  calibration recording. This is the number to report for deployment.
+
+Run (about 1 min)
+  conda run -n eeg python tutorial/step4b_calibration.py
+  Output: outputs/step4b_calibration.csv (per subject), outputs/step4b_summary.txt
+
+Design
+  Model: tangent space + logistic regression, 8-30 Hz, no frontal channels
+  (the version that does not use eye movements).
+  For every test subject (5-fold by subject):
+    lr   calibration = run 4 (15 trials), test = runs 8 + 12 (30 trials)
+    lrfr calibration = runs 4 + 6 (30), test = runs 8, 10, 12, 14 (60)
+  The alignment (EA) matrix of the test subject uses the calibration run
+  only - like on the headset, where later data is not available yet.
+  Methods: cross (other subjects only), within (calibration trials only),
+  combined (other subjects + calibration trials, calibration weighted to
+  count as much as all other subjects).
+
+Results (balanced accuracy %, per test subject)
+  task  method     mean  median  middle half  subjects p<0.05 (of 105)
+  lr    cross      58.8  56.7    53.3-63.8    25
+  lr    combined   58.7  57.1    51.8-63.3    23
+  lr    within     56.4  53.3    50.0-61.2    17
+  lrfr  combined   36.6  35.9    30.4-42.9    56
+  lrfr  cross      33.8  33.0    27.7-39.6    40
+  lrfr  within     32.8  31.2    25.4-38.3    33
+  (chance: lr 50 %, lrfr 25 %)
+
+Meaning
+  - Realistic left/right accuracy for a new user is about 57-59 %, and
+    only about 1 in 4 users is clearly above chance.
+  - 15 calibration trials are too few to train a user's own model
+    (within 56 %). Pooling with other subjects is better.
+  - For 4 classes, adding calibration trials helps (+3 points) and
+    56 of 105 users are above chance - mostly from the rest class.
+  - These are PhysioNet numbers with 4 s cues; a real Emotiv session has
+    more noise (saline pads) and no C3/C4. Expect equal or lower.

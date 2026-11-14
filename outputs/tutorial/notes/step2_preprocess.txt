@@ -1,0 +1,53 @@
+STEP 2 - PREPROCESS INTO EMOTIV-LIKE TRIALS   (script: tutorial/step2_preprocess.py)
+==========================================================================
+
+Goal
+  Turn the raw PhysioNet imagery runs into a clean array of trials that look
+  like what the Emotiv EPOC X will deliver.
+
+Run (about 30 s)
+  conda run -n eeg python tutorial/step2_preprocess.py
+  Output: tutorial/data/epochs.npz (655 MB), figures 6_*.png and 7_*.png
+
+Pipeline, per imagery run (4, 8, 12 = left/right fist; 6, 10, 14 = fists/feet)
+  a) Make PhysioNet look like Emotiv hardware (PhysioNet only):
+       keep the 14 Emotiv channels -> notch 60 Hz -> resample 160 -> 128 Hz
+  b) Our preprocessing (same code will run on the live headset, common.py):
+       common average of the 14 channels -> causal band-pass 1-40 Hz
+  c) Cut 5 s windows: 1 s before to 4 s after every event onset
+     (640 samples at 128 Hz). Windows past the file edges are skipped
+     (that drops the T0 at time 0 of each run).
+
+Saved arrays (np.load("tutorial/data/epochs.npz"))
+  X        trials x 14 channels x 640 samples, float32, microvolts
+  y        class index into `classes`
+  classes  rest, left_fist, right_fist, both_fists, both_feet
+  subject  subject number (1-109)       run    run number
+  onset    event time in the run (s)    ptp    peak-to-peak (uV), 0-4 s
+  ch_names, sfreq (128), tmin (-1.0)
+  Sample index of the event onset = 128 (1 s x 128 Hz).
+
+Result
+  105 subjects, 18270 trials:
+    rest 8820, left_fist 2384, right_fist 2341, both_fists 2366, both_feet 2359
+  No flat channels among the 14.
+  Rest has many more trials (every run has rest) -> balance classes later.
+
+What the figures show
+  6_psd_before_after.png: below 1 Hz and above 40 Hz removed, 60 Hz line
+    gone. Power inside the band also drops a bit: the common average removes
+    activity shared by all channels (including reference noise).
+  7_one_trial.png: one trial; motor imagery is NOT visible by eye in single
+    trials. It is a small change in 8-30 Hz power, found by averaging many
+    trials (Step 3) or by a classifier.
+
+Things to remember
+  - Nothing has been rejected yet. ptp median ~190 uV, 99th percentile
+    ~600-750 uV. Later steps decide a threshold relative to these numbers.
+  - Rest trials have higher ptp than imagery trials (more blinks/movement
+    right after a cue ends?). A classifier could separate rest from imagery
+    by artefacts instead of brain activity. Checked in Step 3.
+  - Rest window starts at T0 onset = just after a cue ended. Its first
+    ~1 s can still contain the after-effect of the imagery (beta rebound).
+  - Do not use the -1..0 s part as data for a class; it belongs to the
+    previous event. It is there as a baseline / filter margin.

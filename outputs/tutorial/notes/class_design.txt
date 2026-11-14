@@ -1,0 +1,33 @@
+DESIGN NOTE - WHICH CLASSES CAN WE TRAIN?
+==========================================================================
+
+Wanted: left hand, right hand, stand, sit.
+
+What PhysioNet has (imagery runs)
+  left fist     runs 4, 8, 12   T1     -> left hand
+  right fist    runs 4, 8, 12   T2     -> right hand
+  both fists    runs 6, 10, 14  T1     -> (not needed)
+  both feet     runs 6, 10, 14  T2     -> legs (closest to stand/sit)
+  rest          T0 in every run        -> neutral / idle
+
+There is NO stand class and NO sit class. Standing up and sitting down both
+use the legs, and PhysioNet has only one leg class (both feet), so it cannot
+teach the difference between stand and sit.
+
+Chosen design
+  Classes: left hand, right hand, feet, rest.
+  "Feet" = a toggle: if the device is sitting it stands up, if it is standing
+  it sits down. The device knows its own posture, so EEG only has to detect
+  the leg intention. Fewer classes = higher accuracy.
+
+Caveats
+  - Feet is the hardest class on Emotiv (no midline electrodes).
+  - L/R trials come from runs 4/8/12, feet trials from runs 6/10/14, with
+    different target positions on screen. A model could learn "which run" or
+    "where the eyes went" instead of the movement. Checked in Step 3.
+  - Real stand/sit imagery data exists elsewhere (Chaisaen et al. 2020,
+    arXiv 2004.04107; a Zenodo standing/sitting MI dataset) but is not
+    verified yet. MIMED had a stand/sit class but is unusable (one repeated
+    193 s recording).
+  - If "stand/sit" means detecting the user's own posture, EEG is not needed;
+    the EPOC X motion sensor (IMU) can do it.

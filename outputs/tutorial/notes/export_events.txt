@@ -1,0 +1,66 @@
+TOOL - export_events.py  (event labels as readable tables)
+==========================================================================
+
+Why
+  The labels are stored in two places, neither readable in a text editor:
+    - inside each .edf file, as an extra "EDF Annotations" channel
+      (the header says 65 signals = 64 EEG + 1 annotation channel)
+    - in the .edf.event file, binary PhysioNet (WFDB) annotation format.
+      Its bytes contain text pieces like "T0 duration: 4.2", "T2 duration:
+      4.1" and "## time resolution: 160", mixed with binary sample offsets.
+  Both hold the same events. MNE reads them from the EDF (raw.annotations).
+
+Run
+  conda run -n eeg python tutorial/export_events.py                 (S001 run 4)
+  conda run -n eeg python tutorial/export_events.py --subject S010 --run 6
+
+Writes
+  outputs/events_S001R04.txt   one run as a readable table
+  outputs/events_all.csv       all 39569 events of all 1526 runs (Excel)
+
+Columns
+  event         1, 2, 3 ... order in the run
+  code          T0 / T1 / T2 as stored in the file
+  meaning       code translated for this run type (e.g. "imagine left fist")
+  onset_s       start time of the event in seconds from the run start
+  duration_s    how long it lasts (rest 4.2 s, cue 4.1 s; 5.12 s for the
+                128 Hz subjects; baseline runs = one T0 of ~60 s)
+  end_s         onset_s + duration_s
+  onset_sample  start as a sample index at the file's own rate (sfreq)
+  sfreq         160 (or 128 for S088/S092/S100 runs 3-14)
+
+What a task run looks like (S001 run 4)
+  30 events: T0 rest, cue, T0 rest, cue ... strictly alternating, starting
+  with rest at 0 s. 15 cues: 8 x T1 (left fist), 7 x T2 (right fist), in a
+  random order. Each cue starts right where the previous rest ends.
+
+Are the labels the same for every participant? (checked on events_all.csv)
+  - Same label SET for everyone: T0/T1/T2, with the same meaning per run
+    number (run 4 T1 = imagine left fist for every subject).
+  - Same TIMING for almost everyone: rest 4.2 s / cue 4.1 s alternate, so
+    onset times barely differ (851 of 1308 task runs share one timeline).
+  - Different ORDER: T1/T2 order is shuffled per run. 288 distinct orders in
+    1308 task runs; 89 of 109 subjects have 12 different orders in their
+    12 task runs. Some orders repeat (same random list reused), e.g.
+    S001 runs 10 and 11 have the same order.
+  - Usually 8+7 cues per run (T1/T2 or T2/T1); 128 Hz subjects 10+9 or 6+6.
+  - No position bias: at every cue position (1st..15th) T1 is 46-54 %, so
+    "time in the run" does not give away the label.
+  - Repeated orders are harmless here: the EEG itself is not repeated
+    (0 repeated 1 s windows across the dataset, unlike MIMED).
+
+Are the 14 .edf.event files in a folder different files? (checked 2026-10-21)
+  Decoded every .edf.event (WFDB format) and compared with the labels inside
+  the matching .edf:
+  - Task runs 3-14: the .event file matches the EDF labels exactly (same
+    codes, same sample times) in 1260 of 1308 runs. Each run has its own
+    file. A few pairs are byte-identical because the same cue order was
+    reused (e.g. S001 R10 = R11); their EEG files still differ.
+  - Runs 1-2 (baseline): the .event file holds only a header line
+    ("## time resolution: 160") and no events, so R01 and R02 are
+    byte-identical in every folder. The EDF itself has one T0 of ~60 s.
+  - S088, S089, S092, S100: the .event files of all task runs are
+    INCOMPLETE (S089: 14 events instead of 30, so 9 of its runs have
+    identical .event files). The EDF labels are complete.
+  Rule: always take labels from the EDF (raw.annotations), never from the
+  .edf.event files. All tutorial scripts already do this.

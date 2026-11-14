@@ -1,0 +1,56 @@
+STEP 3 - SIGNAL CHECK                    (script: tutorial/step3_signal_check.py)
+==========================================================================
+
+Goal
+  Before training: is there real motor-imagery information at the 14 Emotiv
+  sites, and what else (eyes, blinks, noise) differs between the classes?
+
+Run (about 40 s)
+  conda run -n eeg python tutorial/step3_signal_check.py
+  Needs tutorial/data/epochs.npz from Step 2.
+  Outputs: outputs/8_tmaps.png, 9_erd.png, 10_eye_check.png,
+           outputs/noisy_channels.csv, data/keep.npy
+
+Method
+  - Band power per trial in 0.5-4.0 s after the cue (Welch), log10, bands
+    delta 1-4 Hz (eye movements), mu 8-13 Hz, beta 13-30 Hz.
+  - Per subject: class A mean minus class B mean, per channel. t-test across
+    the 105 subjects. 126 tests -> Bonferroni: |t| > 3.7 is significant.
+  - ERD = power change in % of the pre-cue power (-0.75 to -0.1 s).
+
+Results
+  1. LEFT vs RIGHT FIST - real motor signal, weak.
+     mu/beta power drops over the hemisphere opposite to the imagined hand:
+     left fist -> lower at FC6 / T8 / P8 (beta FC6 t = -4.2, mu P8 t = -4.3),
+     right fist -> lower at T7 / P7 (beta P7 t = +3.9, T7 t = +3.7).
+     ERD is only about 5-15 % at FC5/FC6 (at C3/C4 it would be larger).
+  2. EYE MOVEMENTS are 3x stronger than that.
+     F7 - F8 (horizontal eye proxy) swings in opposite directions for left
+     vs right 0.2-1.5 s after the cue: t = -12.5 (vs about 4 for mu/beta).
+     People look toward the target on the screen. Delta power at F7/F8 also
+     differs (t = +-5.2).
+  3. BOTH FEET vs BOTH FISTS - no clear motor signal at Emotiv sites.
+     The biggest differences are at O1/O2 (occipital = vision), probably
+     from the targets being at the top vs bottom of the screen. Vertical
+     eye proxy (AF3/AF4) differs too (t = 6.0). A small hand-area ERS during
+     feet imagery (FC6 mu about +5 %) is visible but not significant.
+  4. IMAGERY vs REST - huge differences (t about -9 to -10, all bands), but
+     largest at frontal channels and in every band: rest trials contain a
+     blink/movement burst 0.3-1.2 s after the cue ends (frontal RMS +7.3 uV,
+     t = 9.2). Easy to classify, but partly for the wrong reason.
+  5. ARTEFACTS: rule "drop trial if ptp > 3 x subject median ptp" drops only
+     17 of 18270 trials (data is clean) -> data/keep.npy. Noisy channels
+     (variance > 4 x subject median) are rare: AF4 in 6 subjects, AF3 in 2.
+     The T8 spike at about 2.2 s in 9_erd.png (feet, beta) is a group mean
+     pulled by a few subjects, not a general effect.
+
+What this means for Step 4 (training)
+  - Accuracy alone will lie: eye movements and blinks can be classified.
+    Every model gets three versions: all 14 channels / without the frontal
+    channels AF3 AF4 F7 F8 / and a time window that starts after the eye
+    movements end (about 1.5 s).
+  - Start with LEFT vs RIGHT (the only contrast with a real motor pattern).
+  - For a rest class, use the later part of the rest window (after 1.5 s)
+    to avoid the blink burst.
+  - On the Emotiv: show the cue at the screen centre (fixation cross) so the
+    eyes do not move toward a target.

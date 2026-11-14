@@ -1,0 +1,11 @@
+Calibration experiment, tangent space, no frontal channels, 8-30 Hz.
+Balanced accuracy (%) per test subject on their later runs; subjects_above_chance = binomial p < 0.05.
+
+               subjects  cal_trials  test_trials  mean_bal_acc  median_bal_acc   q25   q75  subjects_above_chance
+task method                                                                                                      
+lr   combined       105        15.0         30.0          58.7            57.1  51.8  63.3                     23
+     cross          105        15.0         30.0          58.8            56.7  53.3  63.8                     25
+     within         105        15.0         30.0          56.4            53.3  50.0  61.2                     17
+lrfr combined       105        30.0         60.0          36.6            35.9  30.4  42.9                     56
+     cross          105        30.0         60.0          33.8            33.0  27.7  39.6                     40
+     within         105        30.0         60.0          32.8            31.2  25.4  38.3                     33

@@ -1,0 +1,33 @@
+S001 run 4 (imagery left/right fist), 30 events
+
+ event code            meaning  onset_s  duration_s  end_s  onset_sample  sfreq
+     1   T0               rest      0.0         4.2    4.2             0  160.0
+     2   T2 imagine right fist      4.2         4.1    8.3           672  160.0
+     3   T0               rest      8.3         4.2   12.5          1328  160.0
+     4   T1  imagine left fist     12.5         4.1   16.6          2000  160.0
+     5   T0               rest     16.6         4.2   20.8          2656  160.0
+     6   T1  imagine left fist     20.8         4.1   24.9          3328  160.0
+     7   T0               rest     24.9         4.2   29.1          3984  160.0
+     8   T2 imagine right fist     29.1         4.1   33.2          4656  160.0
+     9   T0               rest     33.2         4.2   37.4          5312  160.0
+    10   T2 imagine right fist     37.4         4.1   41.5          5984  160.0
+    11   T0               rest     41.5         4.2   45.7          6640  160.0
+    12   T1  imagine left fist     45.7         4.1   49.8          7312  160.0
+    13   T0               rest     49.8         4.2   54.0          7968  160.0
+    14   T2 imagine right fist     54.0         4.1   58.1          8640  160.0
+    15   T0               rest     58.1         4.2   62.3          9296  160.0
+    16   T1  imagine left fist     62.3         4.1   66.4          9968  160.0
+    17   T0               rest     66.4         4.2   70.6         10624  160.0
+    18   T2 imagine right fist     70.6         4.1   74.7         11296  160.0
+    19   T0               rest     74.7         4.2   78.9         11952  160.0
+    20   T1  imagine left fist     78.9         4.1   83.0         12624  160.0
+    21   T0               rest     83.0         4.2   87.2         13280  160.0
+    22   T1  imagine left fist     87.2         4.1   91.3         13952  160.0
+    23   T0               rest     91.3         4.2   95.5         14608  160.0
+    24   T2 imagine right fist     95.5         4.1   99.6         15280  160.0
+    25   T0               rest     99.6         4.2  103.8         15936  160.0
+    26   T1  imagine left fist    103.8         4.1  107.9         16608  160.0
+    27   T0               rest    107.9         4.2  112.1         17264  160.0
+    28   T2 imagine right fist    112.1         4.1  116.2         17936  160.0
+    29   T0               rest    116.2         4.2  120.4         18592  160.0
+    30   T1  imagine left fist    120.4         4.1  124.5         19264  160.0

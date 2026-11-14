@@ -1,0 +1,134 @@
+18253 trials after artefact rejection
+  eegnet      lr   nofrontal fold 0: 0.761
+  eegnet      lr   nofrontal fold 1: 0.754
+  eegnet      lr   nofrontal fold 2: 0.768
+  eegnet      lr   nofrontal fold 3: 0.746
+  eegnet      lr   nofrontal fold 4: 0.781
+  eegnet      lrf  nofrontal fold 0: 0.598
+  eegnet      lrf  nofrontal fold 1: 0.596
+  eegnet      lrf  nofrontal fold 2: 0.567
+  eegnet      lrf  nofrontal fold 3: 0.614
+  eegnet      lrf  nofrontal fold 4: 0.561
+  eegnet      lrfr nofrontal fold 0: 0.522
+  eegnet      lrfr nofrontal fold 1: 0.547
+  eegnet      lrfr nofrontal fold 2: 0.522
+  eegnet      lrfr nofrontal fold 3: 0.546
+  eegnet      lrfr nofrontal fold 4: 0.500
+
+Balanced accuracy (%), 5-fold cross-validation by subject, mean and std over folds
+
+task   version       model  mean  std  chance
+  lr     all14         csp  60.5  2.4    50.0
+  lr     all14      eegnet  79.1  1.0    50.0
+  lr     all14 eegnet_noea  77.4  1.4    50.0
+  lr     all14          ts  61.0  2.0    50.0
+  lr   frontal         csp  54.7  1.1    50.0
+  lr   frontal          ts  54.3  1.3    50.0
+  lr      late         csp  57.9  1.9    50.0
+  lr      late      eegnet  62.7  2.4    50.0
+  lr      late          ts  58.5  1.9    50.0
+  lr nofrontal         csp  59.7  1.0    50.0
+  lr nofrontal      eegnet  76.2  1.4    50.0
+  lr nofrontal          ts  60.0  2.6    50.0
+ lrf     all14         csp  40.4  2.8    33.3
+ lrf     all14      eegnet  62.5  2.2    33.3
+ lrf     all14          ts  43.4  2.1    33.3
+ lrf      late         csp  40.1  1.2    33.3
+ lrf      late      eegnet  42.5  1.0    33.3
+ lrf      late          ts  41.2  1.6    33.3
+ lrf nofrontal         csp  40.4  1.4    33.3
+ lrf nofrontal      eegnet  58.7  2.2    33.3
+ lrf nofrontal          ts  42.7  3.0    33.3
+lrfr     all14         csp  34.9  1.6    25.0
+lrfr     all14      eegnet  55.7  2.2    25.0
+lrfr     all14          ts  36.8  0.6    25.0
+lrfr      late         csp  33.4  0.9    25.0
+lrfr      late          ts  34.5  1.1    25.0
+lrfr nofrontal         csp  34.9  0.9    25.0
+lrfr nofrontal      eegnet  52.7  2.0    25.0
+lrfr nofrontal          ts  36.1  1.3    25.0
+
+18253 trials after artefact rejection
+  eegnet      lrfr late      fold 0: 0.354
+  eegnet      lrfr late      fold 1: 0.399
+  eegnet      lrfr late      fold 2: 0.390
+  eegnet      lrfr late      fold 3: 0.385
+  eegnet      lrfr late      fold 4: 0.378
+
+Balanced accuracy (%), 5-fold cross-validation by subject, mean and std over folds
+
+task   version       model  mean  std  chance
+  lr     all14         csp  60.5  2.4    50.0
+  lr     all14      eegnet  79.1  1.0    50.0
+  lr     all14 eegnet_noea  77.4  1.4    50.0
+  lr     all14          ts  61.0  2.0    50.0
+  lr   frontal         csp  54.7  1.1    50.0
+  lr   frontal          ts  54.3  1.3    50.0
+  lr      late         csp  57.9  1.9    50.0
+  lr      late      eegnet  62.7  2.4    50.0
+  lr      late          ts  58.5  1.9    50.0
+  lr nofrontal         csp  59.7  1.0    50.0
+  lr nofrontal      eegnet  76.2  1.4    50.0
+  lr nofrontal          ts  60.0  2.6    50.0
+ lrf     all14         csp  40.4  2.8    33.3
+ lrf     all14      eegnet  62.5  2.2    33.3
+ lrf     all14          ts  43.4  2.1    33.3
+ lrf      late         csp  40.1  1.2    33.3
+ lrf      late      eegnet  42.5  1.0    33.3
+ lrf      late          ts  41.2  1.6    33.3
+ lrf nofrontal         csp  40.4  1.4    33.3
+ lrf nofrontal      eegnet  58.7  2.2    33.3
+ lrf nofrontal          ts  42.7  3.0    33.3
+lrfr     all14         csp  34.9  1.6    25.0
+lrfr     all14      eegnet  55.7  2.2    25.0
+lrfr     all14          ts  36.8  0.6    25.0
+lrfr      late         csp  33.4  0.9    25.0
+lrfr      late      eegnet  38.1  1.7    25.0
+lrfr      late          ts  34.5  1.1    25.0
+lrfr nofrontal         csp  34.9  0.9    25.0
+lrfr nofrontal      eegnet  52.7  2.0    25.0
+lrfr nofrontal          ts  36.1  1.3    25.0
+
+18253 trials after artefact rejection
+  eegnet      lr   frontal   fold 0: 0.764
+  eegnet      lr   frontal   fold 1: 0.781
+  eegnet      lr   frontal   fold 2: 0.782
+  eegnet      lr   frontal   fold 3: 0.770
+  eegnet      lr   frontal   fold 4: 0.757
+
+Balanced accuracy (%), 5-fold cross-validation by subject, mean and std over folds
+
+task   version       model  mean  std  chance
+  lr     all14         csp  60.5  2.4    50.0
+  lr     all14      eegnet  79.1  1.0    50.0
+  lr     all14 eegnet_noea  77.4  1.4    50.0
+  lr     all14          ts  61.0  2.0    50.0
+  lr   frontal         csp  54.7  1.1    50.0
+  lr   frontal      eegnet  77.1  1.1    50.0
+  lr   frontal          ts  54.3  1.3    50.0
+  lr      late         csp  57.9  1.9    50.0
+  lr      late      eegnet  62.7  2.4    50.0
+  lr      late          ts  58.5  1.9    50.0
+  lr nofrontal         csp  59.7  1.0    50.0
+  lr nofrontal      eegnet  76.2  1.4    50.0
+  lr nofrontal          ts  60.0  2.6    50.0
+ lrf     all14         csp  40.4  2.8    33.3
+ lrf     all14      eegnet  62.5  2.2    33.3
+ lrf     all14          ts  43.4  2.1    33.3
+ lrf      late         csp  40.1  1.2    33.3
+ lrf      late      eegnet  42.5  1.0    33.3
+ lrf      late          ts  41.2  1.6    33.3
+ lrf nofrontal         csp  40.4  1.4    33.3
+ lrf nofrontal      eegnet  58.7  2.2    33.3
+ lrf nofrontal          ts  42.7  3.0    33.3
+lrfr     all14         csp  34.9  1.6    25.0
+lrfr     all14      eegnet  55.7  2.2    25.0
+lrfr     all14          ts  36.8  0.6    25.0
+lrfr      late         csp  33.4  0.9    25.0
+lrfr      late      eegnet  38.1  1.7    25.0
+lrfr      late          ts  34.5  1.1    25.0
+lrfr nofrontal         csp  34.9  0.9    25.0
+lrfr nofrontal      eegnet  52.7  2.0    25.0
+lrfr nofrontal          ts  36.1  1.3    25.0
+
+ALL_DONE

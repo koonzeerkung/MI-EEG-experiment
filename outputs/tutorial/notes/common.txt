@@ -1,0 +1,30 @@
+MODULE - common.py  (shared settings + preprocessing)
+==========================================================================
+
+Why it exists
+  Training uses PhysioNet; live use will read the Emotiv EPOC X. The model
+  only works if both go through EXACTLY the same preprocessing, so that code
+  lives in one place and both sides import it.
+
+Contents
+  EMOTIV_CHANNELS   the 14 channels in Emotiv export order
+                    (AF3 F7 F3 FC5 T7 P7 O1 O2 P8 T8 FC6 F4 F8 AF4)
+  SFREQ = 128       sampling rate used everywhere
+  BAND = (1, 40)    band-pass range in Hz, inside Emotiv's 0.16-43 Hz
+  common_average(x) subtract the mean of the 14 channels at each sample.
+                    Removes any shared reference signal, so PhysioNet (its
+                    own reference) and Emotiv (CMS/DRL at P3/P4) match.
+  OnlineFilter      causal 4th-order Butterworth band-pass that keeps its
+                    state between calls. Feed live data chunk by chunk.
+  preprocess(x)     offline version: common_average + OnlineFilter on a
+                    whole continuous recording (14 x samples, uV).
+
+Key ideas
+  - Causal filter = uses only past samples. A live headset cannot see the
+    future, so training data is filtered the same way (no zero-phase
+    filtfilt), otherwise trial waveforms would differ between training and
+    live use.
+  - Filter the continuous recording first, cut trials afterwards. Filtering
+    short trials creates edge artefacts.
+  - Step 2 checks that chunk-by-chunk filtering equals offline filtering
+    (difference 0.0 uV).

@@ -1,0 +1,25 @@
+# Raw and preprocessed data: too large for GitHub (data/epochs.npz is 650 MB).
+# Download PhysioNet and run `python main.py --build-data`, see README.md.
+physionet_dataset/
+*.zip
+data/
+
+# Trained final models (experiment "final"); retrain with main.py
+*/checkpoints/
+
+# Paper PDFs and full texts: copyrighted, not for redistribution (cited in README.md)
+references/
+
+# Logs of run_plan.py (each run keeps its own log.txt in its result folder)
+run_plan.log
+
+# Python, editors, Windows download markers
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*:Zone.Identifier
+
+# Our own pilot runs from before the handoff (all reported results come from the plan runs)
+pilot_results/

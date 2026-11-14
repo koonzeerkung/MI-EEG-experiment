@@ -1,0 +1,46 @@
+STEP 1 - EXPLORE THE DATASET            (script: tutorial/step1_explore.py)
+==========================================================================
+
+Goal
+  Know what is inside PhysioNet EEGMMIDB before training anything.
+
+Run
+  conda run -n eeg python tutorial/step1_explore.py
+  Outputs: tutorial/outputs/file_scan.csv and figures 1_*.png .. 5_*.png
+
+Dataset facts
+  - 109 subjects (S001-S109) x 14 runs = 1526 EDF files.
+  - 64 channels, 160 Hz, values stored in volts (median channel std ~50 uV).
+  - Channel names in the EDF are messy ("Fc5.", "C5.."); fix them with
+    mne.datasets.eegbci.standardize(raw) before using electrode positions.
+
+Runs
+  1, 2        baseline, eyes open / eyes closed
+  3, 7, 11    real movement      T1 = left fist   T2 = right fist
+  4, 8, 12    IMAGERY            T1 = left fist   T2 = right fist
+  5, 9, 13    real movement      T1 = both fists  T2 = both feet
+  6, 10, 14   IMAGERY            T1 = both fists  T2 = both feet
+  T0 = rest in every run. Rest 4.2 s and cue 4.1 s alternate, 15 cues per run.
+  TRAP: T1/T2 mean different things in different runs. A label is always
+  (run type, T code), never the T code alone.
+
+Irregular recordings
+  - S088, S092, S100: runs 3-14 at 128 Hz with 5.12 s cues   -> exclude
+  - S104 run 8: 13 cues instead of 15                        -> exclude S104
+  - S089 run 3 (22 cues), S106 run 5 (4 cues): real-movement runs, no effect
+    on imagery.
+  After exclusion: 105 subjects, about 23 imagery trials per class per subject.
+  That is small, so we pool subjects and always test on held-out subjects.
+
+What the figures show
+  - 4_alpha_check.png: eyes closed gives a 10 Hz alpha peak at O1/O2, so the
+    signal is real EEG.
+  - 3_psd.png: sharp 60 Hz mains line (US recording) -> needs notch/low-pass.
+  - 2_raw_10s.png: large slow deflections at Fp1/F7 are eye blinks/movements.
+  - 5_emotiv_vs_motor.png: all 14 Emotiv sites exist in PhysioNet, but none of
+    them is over the motor cortex (C3/Cz/C4).
+
+Watch out
+  Targets appear left/right (or top/bottom) on the screen, so eye movements
+  can differ between classes. Frontal channels (AF3/AF4/F7/F8) pick this up.
+  A model can "cheat" with eye movements; every model gets a gaze check.

@@ -1,0 +1,33 @@
+TOOL - plot_emotiv_channels.py  (export a picture of the 14 Emotiv channels)
+==========================================================================
+
+What it does
+  Draws one PhysioNet recording using only the 14 Emotiv EPOC X channels
+  (AF3 F7 F3 FC5 T7 P7 O1 O2 P8 T8 FC6 F4 F8 AF4), as two panels:
+    left  = raw signal as recorded (160 Hz, only the channel mean removed)
+    right = after the Step 2 preprocessing (notch 60 Hz, 128 Hz, common
+            average of the 14 channels, causal 1-40 Hz band-pass)
+  Shaded bands = cues (blue T1, orange T2, named for the run type).
+  Unshaded = rest (T0). Saved as PNG in tutorial/outputs/.
+
+Run
+  conda run -n eeg python tutorial/plot_emotiv_channels.py
+      default: S001, run 4, 0-20 s
+  conda run -n eeg python tutorial/plot_emotiv_channels.py --subject S010 --run 6 --start 30 --duration 20
+      output name: emotiv_channels_S010R06_30-50s.png
+
+Reading the picture
+  - Each panel picks its own gap between channels (about 6 x the median
+    channel std, rounded to 50 uV), written in the panel title and shown by
+    the scale bar on the right. The two panels use DIFFERENT scales.
+  - Traces are clipped at +-gap so one large artefact does not cover the
+    neighbouring channels. Flat-topped peaks = clipped.
+  - Raw panel: slow drifts and large frontal swings (AF3/F7/F8/AF4) are
+    eye movements and blinks; they shrink after the 1 Hz high-pass.
+  - Motor imagery is not visible by eye in single trials. Use this picture
+    to spot bad channels and artefacts, not to see the classes.
+
+S001 run 4 example (outputs/emotiv_channels_S001R04_0-20s.png)
+  - T8 is much noisier than the other channels (dense high-frequency
+    activity, likely muscle or poor contact) in both panels.
+  - Around 19-20 s a large artefact hits most channels at once (movement).

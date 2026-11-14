@@ -1,0 +1,38 @@
+STEP 5 - FINAL MODEL                      (script: tutorial/step5_final_model.py)
+==========================================================================
+
+Goal
+  Train the chosen model on ALL 105 subjects and save it, with everything
+  the live Emotiv code must reproduce.
+
+Run
+  conda run -n eeg python tutorial/step5_final_model.py --model ts --task lr --version nofrontal
+  --model  csp | ts | eegnet
+  --task   lr | lrf | lrfr
+  --version all14 | nofrontal | late | frontal
+
+Saved (tutorial/models/)
+  ts_lr_nofrontal.joblib/.json     left vs right            (CV 60 %)
+  ts_lrf_nofrontal.joblib/.json    left / right / feet      (CV 43 %)
+  ts_lrfr_nofrontal.joblib/.json   left / right / feet / rest (CV 36 %)
+  The .json lists: classes, channels (10, no AF3 AF4 F7 F8), re-reference
+  to those channels, 128 Hz, extra causal 8-30 Hz band-pass, window
+  0.5-4.0 s after the cue (448 samples), alignment rule.
+
+Why tangent space and not EEGNet
+  EEGNet scored higher in Step 4 (79 % left/right), but that came from eye
+  movements and the visual response to the target position on the screen:
+  EEGNet with ONLY the 4 frontal channels still scored 77 %, and EEGNet on
+  8-30 Hz input dropped to the same level as tangent space (about 58 %).
+  On the Emotiv with a central cue those signals do not exist, so EEGNet's
+  extra accuracy would disappear. Tangent space is simpler, trains in
+  seconds and does not use them.
+
+Live pipeline (per window of 3.5 s after a cue)
+  1. raw Emotiv uV, 14 channels at 128 Hz -> common.preprocess (CAR 14,
+     causal 1-40 Hz), continuously
+  2. keep the 10 non-frontal channels, subtract their mean
+  3. causal 8-30 Hz Butterworth (order 4), continuously
+  4. cut 0.5-4.0 s after the cue
+  5. multiply by the user's EA matrix (from the calibration recording)
+  6. model.predict -> class index into "classes"
