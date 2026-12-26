@@ -18,8 +18,8 @@ New to EEG or to this project? Start with [Concepts to understand](#concepts-to-
 ### 1. Get the code and the Python environment
 
 ```bash
-git clone <this repository> MirinEEG
-cd MirinEEG
+git clone <this repository> MIEEG
+cd MIEEG
 conda env create -f environment.yml      # creates the environment "eeg" (Python 3.11)
 conda activate eeg
 ```
