@@ -1,4 +1,4 @@
-# MirinEEG
+# MI-EEG
 
 Motor-imagery decoding for a 14-channel **Emotiv EPOC X** headset. Models are trained and
 evaluated on the public **PhysioNet EEG Motor Movement/Imagery Dataset** (EEGMMIDB), reduced to
